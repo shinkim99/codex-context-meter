@@ -7,8 +7,10 @@ from pathlib import Path
 from queue import Empty, Queue
 import re
 import secrets
+from socketserver import TCPServer
 import subprocess
 import sys
+from tempfile import TemporaryFile
 from threading import Thread
 from time import monotonic
 from urllib.error import HTTPError
@@ -30,6 +32,11 @@ class NoRedirects(HTTPRedirectHandler):
 class LoopbackServer(HTTPServer):
     allow_reuse_address = False
     allow_reuse_port = False
+
+    def server_bind(self):
+        # The address is fixed to loopback. HTTPServer's reverse DNS lookup can delay startup.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
 
 
 def utf8_console():
@@ -131,31 +138,38 @@ def serve(measure, product, language="en"):
 
 def start_meter(command):
     options = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}
-    process = subprocess.Popen(
-        command,
-        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-        text=True, encoding="utf-8", **options,
-    )
-    announcement = Queue(maxsize=1)
-    assert process.stdout is not None
-    stream = process.stdout
+    with TemporaryFile() as diagnostics:
+        process = subprocess.Popen(
+            command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=diagnostics,
+            text=True, encoding="utf-8", **options,
+        )
+        announcement = Queue(maxsize=1)
+        assert process.stdout is not None
+        stream = process.stdout
 
-    def read_announcement():
-        with stream:
-            announcement.put(stream.readline().strip())
+        def read_announcement():
+            with stream:
+                announcement.put(stream.readline().strip())
 
-    Thread(target=read_announcement, daemon=True).start()
-    try:
-        url = announcement.get(timeout=8)
-        meter_origin(url)
-        with build_opener(ProxyHandler({}), NoRedirects()).open(url + "usage", timeout=3) as response:
-            if json.load(response).get("status") not in {"measured", "waiting"}:
-                raise ValueError("Unexpected meter response")
-    except (Empty, OSError, ValueError):
-        if process.poll() is None:
-            process.terminate()
-            process.wait(timeout=3)
-        raise RuntimeError("The local meter did not start.") from None
+        Thread(target=read_announcement, daemon=True).start()
+        try:
+            url = announcement.get(timeout=8)
+            meter_origin(url)
+            with build_opener(ProxyHandler({}), NoRedirects()).open(url + "usage", timeout=3) as response:
+                if json.load(response).get("status") not in {"measured", "waiting"}:
+                    raise ValueError("Unexpected meter response")
+        except (Empty, OSError, ValueError) as error:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=3)
+            diagnostics.seek(0)
+            detail = diagnostics.read(2048).decode("utf-8", errors="replace").strip()
+            reason = detail or str(error) or type(error).__name__
+            raise RuntimeError(f"The local meter did not start. {reason}") from None
     return url
 
 

@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 from time import sleep
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 from uuid import uuid4
@@ -35,11 +37,13 @@ class PackageTests(unittest.TestCase):
         self.local = build_opener(ProxyHandler({}))
 
     def invoke(self, script, *args, stdin=None):
-        return subprocess.run(
+        result = subprocess.run(
             [sys.executable, "-B", "-X", "utf8", str(script), *args], env=self.env,
-            input=json.dumps(stdin) if stdin is not None else None, check=True,
+            input=json.dumps(stdin) if stdin is not None else None,
             text=True, encoding="utf-8", capture_output=True, timeout=15,
-        ).stdout.strip()
+        )
+        result.check_returncode()
+        return result.stdout.strip()
 
     def load(self, url):
         with self.local.open(url, timeout=3) as response:
@@ -106,6 +110,14 @@ class PackageTests(unittest.TestCase):
         record.update(input=62500, capacity=1000000)
         self.assertEqual(read()["percent"], "6.2%")
 
+    def test_local_bind_does_not_resolve_dns(self):
+        spec = importlib.util.spec_from_file_location("packaged_panel", self.codex.with_name("meter_panel.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with patch("socket.getfqdn", side_effect=AssertionError("Unexpected DNS lookup")):
+            with module.LoopbackServer(("127.0.0.1", 0), module.BaseHTTPRequestHandler) as server:
+                self.assertEqual(server.server_name, "127.0.0.1")
+
     def test_released_panel_opens_and_stops_for_one_session(self):
         self.codex_fixture()
         cases = [(self.codex, (), b"Codex Context Meter", "measured"),
@@ -115,7 +127,10 @@ class PackageTests(unittest.TestCase):
                 self.check_panel(helper, args, title, expected_state)
 
     def check_panel(self, helper, args, title, expected_state):
-        url = self.invoke(helper, "open", *args)
+        try:
+            url = self.invoke(helper, "open", *args)
+        except subprocess.CalledProcessError as error:
+            self.fail(f"{helper.name} did not start the packaged panel: {error.stderr}")
         stopped = False
         try:
             self.assertEqual(self.load(url + "usage")["status"], expected_state)
