@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-language="DEFAULT_LANGUAGE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRODUCT_NAME</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: Canvas; color: CanvasText; }
+  main { max-width: 36rem; margin: 3rem auto; padding: 0 1.25rem; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  h1 { font-size: 1.1rem; margin: 0; }
+  .controls { display: flex; align-items: center; gap: .5rem; }
+  button, select { border: 1px solid GrayText; border-radius: .5rem; background: Canvas; color: CanvasText; padding: .4rem .6rem; cursor: pointer; }
+  @media (max-width: 420px) { header { align-items: flex-start; flex-direction: column; } }
+  #percent { display: block; font-size: 2.75rem; font-weight: 650; margin-top: 1.25rem; }
+  progress { width: 100%; accent-color: #16805e; height: .8rem; }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: .75rem; margin: 1.25rem 0; }
+  dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+  p { color: GrayText; font-size: .9rem; }
+</style>
+<main>
+  <header>
+    <h1 id="title">PRODUCT_NAME</h1>
+    <div class="controls">
+      <select id="language" aria-label="Display language">
+        <option value="en">English</option><option value="ko">한국어</option><option value="both">한국어 · English</option>
+      </select>
+      <button id="stop" type="button">Stop meter</button>
+    </div>
+  </header>
+  <section id="measurement" hidden>
+    <strong id="percent"></strong>
+    <progress id="bar" aria-label="Context usage"></progress>
+    <dl>
+      <dt id="input-label">Latest input</dt><dd id="input"></dd>
+      <dt id="capacity-label">Effective limit</dt><dd id="capacity"></dd>
+      <dt id="threshold-label">80% reference line</dt><dd id="threshold"></dd>
+    </dl>
+    <p><span id="measured-label">Measured</span> <time id="time"></time></p>
+  </section>
+  <p id="message" role="status">Waiting for a measurement…</p>
+</main>
+<script src="meter.js" defer></script>
+</html>

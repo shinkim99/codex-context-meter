@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Context Meter"
+  short_description: "Show context usage in a compact popup or a full panel"
+  default_prompt: "Use $codex-context-meter to open the context meter for this chat."
