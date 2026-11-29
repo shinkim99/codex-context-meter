@@ -1,8 +1,12 @@
-# Context Meter for Codex and Claude Code
+![Folded green paper on a dark forest background](docs/ravifold-cover.webp)
 
-**English** · [한국어](README.ko.md)
+# Context Meter
 
-Keep a live context meter in the upper-right corner while you work. Choose a compact Windows popup, a larger browser panel, or an in-chat reading. Both skills show the latest measured input, the effective model context limit, and an 80% reference line.
+[한국어](README.ko.md) · [Download v0.1.1](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.1)
+
+**Ravifold** · Codex + Claude Code
+
+See how much context your coding agent has used and how much room remains. Context Meter shows your latest input measurement and effective context limit in a Windows popup, browser panel, or chat response.
 
 ![Bilingual compact Windows popup showing context usage and a Panel button](docs/context-popup.png)
 

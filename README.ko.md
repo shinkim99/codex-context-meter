@@ -1,8 +1,12 @@
-# Codex와 Claude Code용 컨텍스트 미터
+![Folded green paper on a dark forest background](docs/ravifold-cover.webp)
 
-[English](README.md) · **한국어**
+# Context Meter
 
-작업 창 우상단에 컨텍스트 사용량을 띄워두세요. Windows의 작은 팝업, 브라우저의 큰 패널, 채팅 안 숫자 조회 중에서 고를 수 있습니다. 최근 입력 토큰, 실효 컨텍스트 한도, 80% 기준선을 표시합니다.
+[English](README.md) · [v0.1.1 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.1)
+
+**Ravifold** · Codex + Claude Code
+
+코딩 중 최근 입력 토큰과 실효 컨텍스트 한도를 바로 확인하세요. Windows 팝업, 큰 브라우저 패널, 채팅 숫자 조회를 지원합니다.
 
 ![한글과 영어로 사용률을 표시하는 우상단 Windows 팝업](docs/context-popup.png)
 
