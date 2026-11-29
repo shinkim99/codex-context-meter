@@ -2,7 +2,7 @@
 
 # Ravifold Context Meter · 라피폴드
 
-[English](README.md) · [v0.1.1 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.1)
+[English](README.md) · [v0.1.1 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.1) · [라피폴드 도구 모음](https://github.com/shinkim99/ravifold-workflow-skills/blob/main/README.ko.md)
 
 **라피폴드(Ravifold) 제작** · Codex + Claude Code
 
