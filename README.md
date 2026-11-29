@@ -1,10 +1,10 @@
 ![Folded green paper on a dark forest background](docs/ravifold-cover.webp)
 
-# Context Meter
+# Ravifold Context Meter
 
 [한국어](README.ko.md) · [Download v0.1.1](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.1)
 
-**Ravifold** · Codex + Claude Code
+**A Ravifold project** · Codex + Claude Code
 
 See how much context your coding agent has used and how much room remains. Context Meter shows your latest input measurement and effective context limit in a Windows popup, browser panel, or chat response.
 

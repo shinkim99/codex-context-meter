@@ -1,10 +1,10 @@
 ![Folded green paper on a dark forest background](docs/ravifold-cover.webp)
 
-# Context Meter
+# Ravifold Context Meter · 라피폴드
 
 [English](README.md) · [v0.1.1 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.1)
 
-**Ravifold** · Codex + Claude Code
+**라피폴드(Ravifold) 제작** · Codex + Claude Code
 
 코딩 중 최근 입력 토큰과 실효 컨텍스트 한도를 바로 확인하세요. Windows 팝업, 큰 브라우저 패널, 채팅 숫자 조회를 지원합니다.
 
