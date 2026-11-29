@@ -11,7 +11,7 @@ import time
 from threading import Thread
 import webbrowser
 
-from meter_panel import valid_counts
+from meter_panel import headroom, valid_counts
 
 
 PRODUCTS = {
@@ -23,6 +23,7 @@ TEXT = {
     "ko": ("컨텍스트", "측정 대기", "큰 창", "세션 고정"),
     "both": ("컨텍스트 · Context", "측정 대기 · Waiting", "큰 창 · Panel", "세션 고정 · Pinned"),
 }
+REMAINING = {"en": "{:,} tokens left", "ko": "남은 토큰 {:,}", "both": "남은 토큰 · Tokens left {:,}"}
 
 
 class Windows:
@@ -214,9 +215,13 @@ def show_popup(product, language, measure, open_panel, owner, session=None):
     values = tk.Label(surface, text=f"{name}   {waiting}", background=background, foreground=foreground,
                       anchor="w", font=("Segoe UI", 9), padx=8)
     values.grid(row=0, column=0, sticky="ew")
+    remaining_label = tk.Label(surface, background=background, foreground="#c3cfdb", anchor="w",
+                               font=("Segoe UI", 8), padx=8)
+    remaining_label.grid(row=1, column=0, columnspan=3, sticky="ew", pady=(0, 2))
+    remaining_label.grid_remove()
     surface.columnconfigure(0, minsize=236 if language != "both" else 278, weight=1)
     bar = tk.Canvas(surface, background="#4b535d", height=3, highlightthickness=0)
-    bar.grid(row=1, column=0, columnspan=3, sticky="ew", padx=8, pady=(0, 5))
+    bar.grid(row=2, column=0, columnspan=3, sticky="ew", padx=8, pady=(0, 5))
     fill = bar.create_rectangle(0, 0, 0, 3, width=0, fill="#72d3b1")
     panel_result = SimpleQueue()
 
@@ -270,10 +275,13 @@ def show_popup(product, language, measure, open_panel, owner, session=None):
             used, capacity = data.get("input"), data.get("capacity")
             if not valid_counts(used, capacity):
                 values.configure(text=f"{name}   {waiting}")
+                remaining_label.grid_remove()
                 bar.coords(fill, 0, 0, 0, 3)
             else:
                 ratio = used / capacity
                 values.configure(text=f"{name}   {ratio:.1%}   {used:,} / {capacity:,}")
+                remaining_label.configure(text=REMAINING[language].format(headroom(data)[0]))
+                remaining_label.grid()
                 bar.coords(fill, 0, 0, bar.winfo_width() * min(1, ratio), 3)
                 bar.itemconfigure(fill, fill="#edb676" if used * 5 >= capacity * 4 else "#72d3b1")
             root.update_idletasks()
@@ -285,6 +293,7 @@ def show_popup(product, language, measure, open_panel, owner, session=None):
                 window.SetWindowPos(handle, None, x, y, width, height, 0x0014)
         except Exception:
             values.configure(text=f"{name}   {waiting}")
+            remaining_label.grid_remove()
             bar.coords(fill, 0, 0, 0, 3)
         finally:
             root.after(500, refresh)

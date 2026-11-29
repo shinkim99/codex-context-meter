@@ -2,11 +2,11 @@
 
 # Ravifold Context Meter
 
-[한국어](README.ko.md) · [Download v0.1.1](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.1) · [All Ravifold tools](https://github.com/shinkim99/ravifold-workflow-skills)
+[한국어](README.ko.md) · [Download v0.1.2](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.2) · [All Ravifold tools](https://github.com/shinkim99/ravifold-workflow-skills)
 
 **A Ravifold project** · Codex + Claude Code
 
-See how much context your coding agent has used and how much room remains. Context Meter shows your latest input measurement and effective context limit in a Windows popup, browser panel, or chat response.
+See the tokens left in your effective context window in a compact Windows popup. The browser panel and `status` command also show the token distance to the 80% reference line.
 
 ![Bilingual compact Windows popup showing context usage and a Panel button](docs/context-popup.png)
 

@@ -62,6 +62,10 @@ def measurement(used, capacity, timestamp):
     }
 
 
+def headroom(data):
+    return max(0, data["capacity"] - data["input"]), data["threshold"] - data["input"]
+
+
 def print_usage(data, as_json=False):
     if as_json:
         print(json.dumps(data))
@@ -70,8 +74,11 @@ def print_usage(data, as_json=False):
     else:
         used = data["input"]
         capacity = data["capacity"]
+        remaining, to_reference = headroom(data)
+        reference = (f"{to_reference:,} to 80%" if to_reference >= 0 else
+                     f"{-to_reference:,} above 80%")
         print(f"{data['percent']} · {used:,} / {capacity:,} tokens · "
-              f"80% line {data['threshold']:,} · recorded {data['measuredAt']}")
+              f"{remaining:,} remaining · {reference} · 80% line {data['threshold']:,} · recorded {data['measuredAt']}")
 
 
 def serve(measure, product, language="en"):

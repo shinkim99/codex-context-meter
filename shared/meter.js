@@ -6,6 +6,7 @@ const product = byId("title").textContent;
 const text = {
   en: {
     title: product, input: "Latest input", capacity: "Effective limit", threshold: "80% reference line",
+    remaining: "Effective context remaining", toReference: "Until the 80% reference line", aboveReference: "Above the 80% reference line",
     measured: "Measured", stop: "Stop meter", tokens: "tokens",
     waiting: "Waiting for a recorded token count and context limit…",
     unavailable: "The local meter is unavailable. Reopen it to resume.",
@@ -13,6 +14,7 @@ const text = {
   },
   ko: {
     title: product.split(" Context Meter")[0] + " 컨텍스트", input: "최근 입력", capacity: "실효 한도", threshold: "80% 기준선",
+    remaining: "실효 한도까지 남은 토큰", toReference: "80% 기준선까지 남은 토큰", aboveReference: "80% 기준선 초과 토큰",
     measured: "측정 시각", stop: "표시 종료", tokens: "토큰",
     waiting: "토큰 수와 컨텍스트 한도 측정 대기 중…",
     unavailable: "로컬 표시가 연결되지 않았습니다. 다시 열어주세요.",
@@ -45,6 +47,11 @@ function render() {
     byId(field + "-label").textContent = labels[field];
     byId(field).textContent = number.format(data[field]) + " " + labels.tokens;
   }
+  const toReference = data.threshold - data.input;
+  byId("remaining-label").textContent = labels.remaining;
+  byId("remaining").textContent = number.format(Math.max(0, data.capacity - data.input)) + " " + labels.tokens;
+  byId("to-reference-label").textContent = toReference < 0 ? labels.aboveReference : labels.toReference;
+  byId("to-reference").textContent = number.format(Math.abs(toReference)) + " " + labels.tokens;
   byId("measured-label").textContent = labels.measured;
   byId("time").dateTime = data.measuredAt;
   const formatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });

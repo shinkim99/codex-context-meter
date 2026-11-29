@@ -70,6 +70,19 @@ class PackageTests(unittest.TestCase):
         events.write_text(f'{json.dumps(meta)}\n{json.dumps(count)}\n{{"type":"compacted"}}\n', encoding="utf-8")
         self.assertEqual(json.loads(self.invoke(self.codex, "status", "--json")), {"status": "waiting"})
 
+    def test_headroom_for_full_window_and_reference_line(self):
+        events, meta, count = self.codex_fixture()
+        usage = count["payload"]["info"]["last_token_usage"]
+        for used, expected in ((75122, "399,878 remaining · 304,878 to 80%"),
+                               (380000, "95,000 remaining · 0 to 80%"),
+                               (475001, "0 remaining · 95,001 above 80%")):
+            with self.subTest(used=used):
+                usage["input_tokens"] = used
+                events.write_text(f"{json.dumps(meta)}\n{json.dumps(count)}\n", encoding="utf-8")
+                self.assertIn(expected, self.invoke(self.codex, "status"))
+        events.write_text(f'{json.dumps(meta)}\n{json.dumps(count)}\n{{"type":"compacted"}}\n', encoding="utf-8")
+        self.assertNotIn("remaining", self.invoke(self.codex, "status"))
+
     def test_claude_caches_inputs_only_and_clears_empty_window(self):
         status = {
             "session_id": self.session, "transcript_path": "/private/example.jsonl",

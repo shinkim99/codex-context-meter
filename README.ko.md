@@ -2,22 +2,22 @@
 
 # Ravifold Context Meter · 라피폴드
 
-[English](README.md) · [v0.1.1 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.1) · [라피폴드 도구 모음](https://github.com/shinkim99/ravifold-workflow-skills/blob/main/README.ko.md)
+[English](README.md) · [v0.1.2 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.2) · [라피폴드 도구 모음](https://github.com/shinkim99/ravifold-workflow-skills/blob/main/README.ko.md)
 
 **라피폴드(Ravifold) 제작** · Codex + Claude Code
 
-코딩 중 최근 입력 토큰과 실효 컨텍스트 한도를 바로 확인하세요. Windows 팝업, 큰 브라우저 패널, 채팅 숫자 조회를 지원합니다.
+코딩 중 실효 한도까지 남은 토큰을 작은 Windows 팝업에서 바로 확인하세요. 브라우저 패널과 `status`는 80% 참고선까지의 여유와 초과분도 토큰으로 표시합니다.
 
 ![한글과 영어로 사용률을 표시하는 우상단 Windows 팝업](docs/context-popup.png)
 
 <details>
 <summary>큰 브라우저 패널 보기</summary>
 
-![예시 세션의 사용률, 실효 한도와 80% 기준선을 보여주는 큰 패널](docs/context-meter.png)
+![실효 한도와 80% 기준선까지 남은 토큰을 표시하는 브라우저 패널](docs/context-headroom.png)
 
 </details>
 
-80% 선은 참고값입니다. 모델 요청이 한 번 더 들어가면 사용률이 바뀔 수 있고, 컨텍스트 압축 직후에는 새 측정을 기다립니다.
+80% 선은 참고값입니다. 표시값은 마지막 측정 시점 기준입니다. 모델 요청이 들어가면 값이 바뀔 수 있고, 컨텍스트 압축 직후에는 새 측정을 기다립니다. 예를 들어 최근 입력 75,122토큰, 실효 한도 475,000토큰이라면 남은 토큰은 399,878, 80% 선까지는 304,878토큰입니다.
 
 ## 다운로드
 
