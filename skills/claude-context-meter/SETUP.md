@@ -1,6 +1,8 @@
-# Enable the Claude Code data feed
+# Set up the experimental Claude Code adapter
 
-The Claude Code package gets context data from the documented `statusLine` callback. Set it up once for local Claude Code. Without the callback, the browser meter will wait and Claude Code's `/context` command remains available.
+Claude Code has a built-in `/context` command. This experimental package uses the documented `statusLine` callback to add a popup for local Claude Code. Sample callback payloads were tested. Live callback setup is unverified. Claude Cowork is unsupported.
+
+Extract the [Claude Code adapter ZIP](https://github.com/shinkim99/codex-context-meter/releases/download/v0.1.2/claude-context-meter.zip) and place the `claude-context-meter` folder in `~/.claude/skills/`.
 
 If you have no `statusLine` setting, run `python "<absolute-path-to-claude_meter.py>" status-line-config` and add the generated entry to your Claude Code settings. Use `~/.claude/settings.json` for a user-wide entry or your configured `CLAUDE_CONFIG_DIR`. The generated quoting targets Bash, including Git Bash on Windows. For a PowerShell-based runner, invoke the quoted Python executable with PowerShell's call operator `&` and then pass `-X utf8`, the quoted helper path, and `capture`.
 
