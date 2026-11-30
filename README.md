@@ -2,11 +2,11 @@
 
 # Ravifold Context Meter
 
-[한국어](README.ko.md) · [Download v0.1.2](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.2) · [All Ravifold tools](https://github.com/shinkim99/ravifold-workflow-skills)
+[한국어](README.ko.md) · [Download for Codex v0.1.2](https://github.com/shinkim99/codex-context-meter/releases/download/v0.1.2/codex-context-meter.zip) · [All Ravifold tools](https://github.com/shinkim99/ravifold-workflow-skills)
 
 **A Ravifold project** · Codex
 
-See the tokens left in your Codex chat's effective context window in a compact Windows popup. The browser panel and `status` command also show the token distance to the 80% reference line. Live context measurement was verified in Codex. **Claude Cowork is unsupported.**
+See the tokens left in your Codex chat's effective context window in a compact Windows popup. The browser panel and `status` command also show the token distance to the 80% reference line. **Codex is the only supported runtime. Claude Cowork is unsupported.**
 
 ![Bilingual compact Windows popup showing context usage and a Panel button](docs/context-popup.png)
 
@@ -52,17 +52,13 @@ python codex-context-meter/scripts/context_meter.py status
 
 Replace `status` with `popup` for the Windows popup or with `open` for a browser URL. Run `close-popup` to dismiss the compact view. For the large panel, pass the exact URL to `close`. Add `--json` to `status` for the counts and their timestamp.
 
-## Built-in Claude Code command and experimental adapter
-
-Claude Code has a built-in `/context` command for checking context usage. The [experimental Claude Code adapter](skills/claude-context-meter/SETUP.md) adds a separate popup using Claude Code's `statusLine` callback. The adapter was tested with sample status-line payloads. Live callback setup is unverified.
-
 ## How it works
 
-The temporary HTTP server binds to `127.0.0.1` and serves one session at a random URL. Its data response contains only context counts and their measurement time. Keep the URL local. Opening the meter requires no API key or additional Python package. The Claude adapter saves the derived counts locally so its callback and the meter can share them.
+The temporary HTTP server binds to `127.0.0.1` and serves one session at a random URL. Its data response contains only context counts and their measurement time. Keep the URL local. Opening the meter requires no API key or additional Python package.
 
-The two skills share the same display and ship with separate data readers. To build both ZIPs from source, run `python build_packages.py`. Package files and checksums appear in `dist/`.
+To build the release packages from source, run `python build_packages.py`. Package files and checksums appear in `dist/`.
 
-[Codex skills documentation](https://learn.chatgpt.com/docs/build-skills) · [Claude Code status line documentation](https://code.claude.com/docs/en/statusline)
+[Codex skills documentation](https://learn.chatgpt.com/docs/build-skills)
 
 ## Development
 

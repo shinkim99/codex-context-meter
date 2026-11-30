@@ -2,11 +2,11 @@
 
 # Ravifold Context Meter · 라피폴드
 
-[English](README.md) · [v0.1.2 다운로드](https://github.com/shinkim99/codex-context-meter/releases/tag/v0.1.2) · [라피폴드 도구 모음](https://github.com/shinkim99/ravifold-workflow-skills/blob/main/README.ko.md)
+[English](README.md) · [Codex용 v0.1.2 다운로드](https://github.com/shinkim99/codex-context-meter/releases/download/v0.1.2/codex-context-meter.zip) · [라피폴드 도구 모음](https://github.com/shinkim99/ravifold-workflow-skills/blob/main/README.ko.md)
 
 **라피폴드(Ravifold) 제작** · Codex
 
-Codex 채팅에서 실효 한도까지 남은 토큰을 작은 Windows 팝업으로 확인할 수 있습니다. 브라우저 패널과 `status`는 80% 참고선까지의 여유와 초과분도 토큰으로 표시합니다. 실제 채팅의 컨텍스트 측정은 Codex에서 검증했습니다. **Claude Cowork는 미지원입니다.**
+Codex 채팅에서 실효 한도까지 남은 토큰을 작은 Windows 팝업으로 확인할 수 있습니다. 브라우저 패널과 `status`는 80% 참고선까지의 여유와 초과분도 토큰으로 표시합니다. **지원 대상은 Codex뿐입니다. Claude Cowork는 미지원입니다.**
 
 ![한글과 영어로 사용률을 표시하는 우상단 Windows 팝업](docs/context-popup.png)
 
@@ -41,9 +41,5 @@ Windows에서 `open`을 요청하면 작은 팝업이 기본으로 열립니다.
 **Codex** 팝업은 현재 보이는 채팅 제목이 로컬 채팅 하나와 일치할 때 그 채팅을 따라갑니다. 제목이 겹치거나 확인되지 않으면 측정 대기로 표시합니다. `popup --pinned`를 쓰면 선택한 채팅을 계속 봅니다. 큰 패널은 지원되는 Codex 데스크톱에서 오른쪽에 열 수 있습니다.
 
 로컬 브라우저 페이지는 이 컴퓨터의 `127.0.0.1`에서 토큰 수와 측정 시각만 제공합니다. API 키나 추가 Python 패키지는 필요하지 않습니다.
-
-## Claude Code 기본 기능과 실험용 어댑터
-
-Claude Code에서는 기본 `/context`로 현재 컨텍스트 사용량을 확인할 수 있습니다. 별도 Windows 팝업이 필요한 경우 [실험용 Claude Code 어댑터 설정](skills/claude-context-meter/SETUP.md)을 참고하세요. 어댑터는 Claude Code의 `statusLine` 예제 데이터로 시험했습니다. 실제 세션의 콜백 연결은 미검증입니다.
 
 상세 CLI 사용법과 빌드·테스트는 [영어 README](README.md)를 참고하세요. 라이선스는 [MIT](LICENSE)입니다. 도움이 됐다면 GitHub 별로 알려주세요.
